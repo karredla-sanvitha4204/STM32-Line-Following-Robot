@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "author": "Line Following Robot Team",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 4.7, "left": 4.6, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s1", "top": -100, "left": -160, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s2", "top": -100, "left": -100, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s3", "top": -100, "left": -40, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s4", "top": -100, "left": 20, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s5", "top": -100, "left": 80, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s6", "top": -100, "left": 140, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s7", "top": -100, "left": 200, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "s8", "top": -100, "left": 260, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "leftLED",
+      "top": 80,
+      "left": -160,
+      "attrs": { "color": "red", "label": "Left Motor" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "rightLED",
+      "top": 80,
+      "left": 240,
+      "attrs": { "color": "green", "label": "Right Motor" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 140,
+      "left": -160,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-resistor", "id": "r2", "top": 140, "left": 240, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -46.5,
+      "left": -436.1,
+      "attrs": { "distance": "369" }
+    },
+    {
+      "type": "wokwi-clock-generator",
+      "id": "clk1",
+      "top": -201.6,
+      "left": -480,
+      "attrs": { "frequency": "100" }
+    },
+    {
+      "type": "wokwi-clock-generator",
+      "id": "clk2",
+      "top": -220.8,
+      "left": 115.2,
+      "attrs": { "frequency": "100" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -158.8, "left": -73.7, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw2", "top": -158.8, "left": -16.1, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw3", "top": -158.8, "left": 41.5, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw4", "top": -158.8, "left": 99.1, "attrs": {} }
+  ],
+  "connections": [
+    [ "s1:2", "esp:D13", "green", [] ],
+    [ "s2:2", "esp:D14", "green", [] ],
+    [ "s3:2", "esp:D27", "green", [] ],
+    [ "s4:2", "esp:D26", "green", [] ],
+    [ "s5:2", "esp:D25", "green", [] ],
+    [ "s6:2", "esp:D33", "green", [] ],
+    [ "s7:2", "esp:D32", "green", [] ],
+    [ "s8:2", "esp:D23", "green", [] ],
+    [ "s1:1", "esp:GND.1", "black", [] ],
+    [ "s2:1", "esp:GND.1", "black", [] ],
+    [ "s3:1", "esp:GND.1", "black", [] ],
+    [ "s4:1", "esp:GND.1", "black", [] ],
+    [ "s5:1", "esp:GND.1", "black", [] ],
+    [ "s6:1", "esp:GND.1", "black", [] ],
+    [ "s7:1", "esp:GND.1", "black", [] ],
+    [ "s8:1", "esp:GND.1", "black", [] ],
+    [ "esp:D18", "r1:1", "red", [] ],
+    [ "r1:2", "leftLED:A", "red", [] ],
+    [ "leftLED:C", "esp:GND.1", "black", [] ],
+    [ "esp:D19", "r2:1", "green", [] ],
+    [ "r2:2", "rightLED:A", "green", [] ],
+    [ "rightLED:C", "esp:GND.1", "black", [] ],
+    [ "esp:VIN", "ultrasonic1:VCC", "red", [ "h-369.8", "v-110.5" ] ],
+    [ "esp:D4", "ultrasonic1:TRIG", "green", [ "h52.3", "v100.8", "h-508.8", "v9.6" ] ],
+    [ "esp:D5", "ultrasonic1:ECHO", "green", [ "h81.1", "v148.7", "h-528" ] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [ "h109.9", "v110.2", "h-537.6", "v-9.6" ] ],
+    [ "esp:D35", "clk2:CLK", "green", [ "h-192", "v-403.6", "h345.6", "v76.8", "h96" ] ],
+    [ "esp:D34", "clk1:CLK", "green", [ "h-249.6", "v-240.2" ] ],
+    [
+      "esp:RX2",
+      "sw1:2",
+      "green",
+      [ "h18.9", "v-144.3", "h0", "v-19.2", "h-182.4", "v0", "h0", "v-76.8" ]
+    ],
+    [ "esp:TX2", "sw2:2", "green", [ "h28.5", "v-124.9", "h-134.4", "v-19.2" ] ],
+    [ "esp:D21", "sw3:2", "green", [ "h47.7", "v-77.2", "h0" ] ],
+    [ "esp:D22", "sw4:2", "green", [ "h66.9", "v-86.7", "h0" ] ],
+    [ "sw1:1", "esp:GND.1", "green", [ "v278.4", "h172.8" ] ],
+    [ "sw2:1", "esp:GND.1", "green", [ "v268.8", "h115.2" ] ],
+    [ "sw3:1", "esp:GND.1", "green", [ "v278.4", "h57.6" ] ],
+    [ "sw4:1", "esp:GND.1", "green", [ "v278.4" ] ]
+  ],
+"serialMonitor": {
+  "display": "terminal",
+  "convertEol": true,
+  "newline": "lf"
+},
+"dependencies": {}}
