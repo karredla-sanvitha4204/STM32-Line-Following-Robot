@@ -232,6 +232,7 @@ This project combines PID-based steering, IR reflectance sensing, adaptive speed
 
 The proposed system aims to improve navigation accuracy, movement stability, safety and flexibility compared to conventional line-following robots while supporting both autonomous and manual operation.
 20. Software Simulation
+ESP32 PID Line-Following Robot – Wokwi Simulation
 The control algorithm has been implemented in Wokwi using an ESP32 development board and Embedded C/C++.
 
 Live simulation: PID Line Following Robot
